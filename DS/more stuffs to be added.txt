@@ -1,7 +1,0 @@
-more stuffs to be added:
-
-students can select the day there is a duty leave, which can only be added at the end of the same, so adding those days will convert absence into present in our app
-
-an option for the class reps to add the timetable for their respective classes, i need to scale it for coming generations to use so it should be like that
-
-also is the data being verified against the academic calendar??
