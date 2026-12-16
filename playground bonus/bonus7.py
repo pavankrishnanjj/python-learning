@@ -8,8 +8,9 @@ label2 = sg.Text("Select destinattion folder:")
 input2 = sg.Input()
 choose_button2 = sg.FolderBrowse("Choose")
 
+compress_button = sg.Button()
 window = sg.Window('FIle Compressor',
-layout=[[label1, input1, choose_button1], [label2, input2, choose_button2]])
+layout=[[label1, input1, choose_button1], [label2, input2, choose_button2], [compress_button]])
 
 window.read()
 window.close()
