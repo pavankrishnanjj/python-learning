@@ -2,10 +2,22 @@ from todo_functions import functions
 import FreeSimpleGUI as sg
 
 label = sg.Text("Type in a to-do")
-input_box = sg.InputText(tooltip="Enter todo")
+input_box = sg.InputText(tooltip="Enter todo", key="todo")
 add_button = sg.Button("Add")
 
-window = sg.Window('My To-Do App', layout=[[label], [input_box, add_button]])
-#in the above line inside the Layout, there are 2 square brackets, the inner sqaure bracket puts the label and the input_box in the same row
-window.read() #shows the window and waits for the user to click a button or close it.
-window.close() #closes the window after read() finishes.
+window = sg.Window('My To-Do App', 
+                    layout=[[label], [input_box, add_button]], 
+                    font = ('Helvetica', 20))
+while True:
+    event, values = window.read()
+    print(event)
+    print(values)
+    match event:
+        case "Add":
+            todos = functions.get_todos()
+            new_todo = values['todo'] + "\n"
+            todos.append(new_todo)
+            functions.write_todos(todos)
+        case sg.WIN_CLOSED:
+            break
+window.close()
